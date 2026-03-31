@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>標點校稿｜金牘</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@300;400;600;700&family=Cinzel:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --gold:        #c9a84c;
+  --gold-light:  #e8c97a;
+  --gold-dim:    #8a6f30;
+  --gold-glow:   rgba(201,168,76,0.18);
+  --bg:          #0d0b08;
+  --bg2:         #13100c;
+  --bg3:         #1a1610;
+  --surface:     #1e1a13;
+  --surface2:    #252018;
+  --border:      rgba(201,168,76,0.22);
+  --border-bright: rgba(201,168,76,0.55);
+  --text:        #f0e8d5;
+  --text-dim:    #9a8a6a;
+  --text-muted:  #5a4f3a;
+  --red:         #e05555;
+  --red-bg:      rgba(224,85,85,0.12);
+  --amber:       #e8a83a;
+  --amber-bg:    rgba(232,168,58,0.12);
+  --green:       #5ab87a;
+  --green-bg:    rgba(90,184,122,0.12);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Noto Serif TC', serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  background-image:
+    radial-gradient(ellipse 80% 40% at 50% 0%, rgba(201,168,76,0.06) 0%, transparent 70%);
+}
+
+/* ── HEADER ── */
+header {
+  position: relative;
+  padding: 36px 28px 28px;
+  text-align: center;
+  border-bottom: 1px solid var(--border);
+  overflow: hidden;
+}
+
+header::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(201,168,76,0.07) 0%, transparent 100%);
+  pointer-events: none;
+}
+
+.header-ornament {
+  font-family: 'Cinzel', serif;
+  font-size: 10px;
+  letter-spacing: 8px;
+  color: var(--gold-dim);
+  margin-bottom: 10px;
+  text-transform: uppercase;
+}
+
+.header-title {
+  font-family: 'Cinzel', serif;
+  font-size: 30px;
+  font-weight: 600;
+  background: linear-gradient(135deg, #c9a84c 0%, #f0d878 45%, #c9a84c 70%, #a07828 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  letter-spacing: 6px;
+  margin-bottom: 6px;
+}
+
+.header-sub {
+  font-size: 12px;
+  color: var(--text-dim);
+  letter-spacing: 4px;
+}
+
+.gold-rule {
+  width: 120px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  margin: 14px auto 0;
+}
+
+/* ── TABS ── */
+.tabs {
+  display: flex;
+  justify-content: center;
+  gap: 0;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg2);
+}
+
+.tab {
+  padding: 14px 24px;
+  font-size: 13px;
+  letter-spacing: 2px;
+  color: var(--text-muted);
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  transition: color 0.2s, border-color 0.2s;
+  font-family: 'Noto Serif TC', serif;
+}
+
+.tab:hover { color: var(--gold-dim); }
+
+.tab.active {
+  color: var(--gold-light);
+  border-bottom-color: var(--gold);
+  font-weight: 600;
+}
+
+/* ── LAYOUT ── */
+.container { padding: 24px 18px; max-width: 860px; margin: 0 auto; }
+
+/* ── CARDS ── */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  margin-bottom: 20px;
+  overflow: hidden;
+  box-shadow: 0 4px 24px rgba(0,0,0,0.4), inset 0 1px 0 rgba(201,168,76,0.08);
+  animation: fadeUp 0.35s ease both;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.card-header {
+  background: var(--surface2);
+  border-bottom: 1px solid var(--border);
+  padding: 11px 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.card-title {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 3px;
+  color: var(--gold);
+  text-transform: uppercase;
+}
+
+.card-sub { font-size: 12px; color: var(--text-dim); }
+
+/* ── TEXTAREA ── */
+textarea {
+  width: 100%;
+  min-height: 210px;
+  padding: 20px;
+  font-size: 15px;
+  line-height: 2;
+  border: none;
+  outline: none;
+  resize: vertical;
+  background: transparent;
+  color: var(--text);
+  font-family: 'Noto Serif TC', serif;
+  caret-color: var(--gold);
+}
+
+textarea::placeholder { color: var(--text-muted); }
+
+textarea:focus { background: rgba(201,168,76,0.02); }
+
+.output-area {
+  min-height: 100px;
+  padding: 20px;
+  font-size: 15px;
+  line-height: 2;
+  white-space: pre-wrap;
+  word-break: break-all;
+  color: var(--text);
+}
+
+/* ── HIGHLIGHTS ── */
+mark.err {
+  background: var(--red-bg);
+  border-bottom: 2px solid var(--red);
+  color: #f08080;
+  border-radius: 2px;
+}
+
+mark.warn {
+  background: var(--amber-bg);
+  border-bottom: 2px dashed var(--amber);
+  color: #e8c070;
+  border-radius: 2px;
+}
+
+/* ── BUTTONS ── */
+.btn-row {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+.btn {
+  padding: 13px 30px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  border-radius: 4px;
+  border: none;
+  cursor: pointer;
+  font-family: 'Noto Serif TC', serif;
+  transition: all 0.2s;
+  position: relative;
+  overflow: hidden;
+}
+
+.btn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(255,255,255,0);
+  transition: background 0.15s;
+}
+
+.btn:hover::after { background: rgba(255,255,255,0.06); }
+.btn:active { transform: scale(0.97); }
+
+.btn-gold {
+  background: linear-gradient(135deg, #a07828 0%, #c9a84c 40%, #e8c97a 60%, #c9a84c 100%);
+  color: #1a1208;
+  font-weight: 700;
+  box-shadow: 0 2px 16px rgba(201,168,76,0.35), inset 0 1px 0 rgba(255,255,255,0.2);
+}
+
+.btn-gold:hover {
+  box-shadow: 0 4px 24px rgba(201,168,76,0.5), inset 0 1px 0 rgba(255,255,255,0.25);
+  transform: translateY(-1px);
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--gold-dim);
+  border: 1px solid var(--border-bright);
+}
+
+.btn-outline:hover {
+  color: var(--gold-light);
+  border-color: var(--gold);
+  background: var(--gold-glow);
+}
+
+.btn-green-outline {
+  background: transparent;
+  color: var(--green);
+  border: 1px solid rgba(90,184,122,0.4);
+}
+
+.btn-green-outline:hover {
+  background: var(--green-bg);
+}
+
+.btn-green-outline:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+/* ── STATS ── */
+.stats {
+  display: flex;
+  border-bottom: 1px solid var(--border);
+}
+
+.stat {
+  flex: 1;
+  padding: 18px 10px;
+  text-align: center;
+  border-right: 1px solid var(--border);
+}
+
+.stat:last-child { border-right: none; }
+
+.stat-n {
+  display: block;
+  font-size: 26px;
+  font-weight: 700;
+  font-family: 'Cinzel', serif;
+  margin-bottom: 4px;
+}
+
+.stat-n.red   { color: var(--red); }
+.stat-n.amber { color: var(--amber); }
+.stat-n.gold  { color: var(--gold); }
+.stat-n.green { color: var(--green); }
+
+.stat-l { font-size: 10px; color: var(--text-muted); letter-spacing: 2px; }
+
+/* ── ISSUES ── */
+.issue {
+  padding: 14px 18px;
+  border-bottom: 1px solid rgba(201,168,76,0.08);
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 12px;
+  transition: background 0.15s;
+}
+
+.issue:last-child { border-bottom: none; }
+.issue:hover { background: rgba(201,168,76,0.04); }
+
+.tag {
+  font-size: 10px;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 3px;
+  white-space: nowrap;
+  display: inline-block;
+  margin-top: 2px;
+  letter-spacing: 1px;
+}
+
+.tag-err  { background: var(--red-bg);   color: var(--red);   border: 1px solid rgba(224,85,85,0.3); }
+.tag-warn { background: var(--amber-bg); color: var(--amber); border: 1px solid rgba(232,168,58,0.3); }
+
+.issue-name { font-size: 14px; font-weight: 600; color: var(--text); margin-bottom: 4px; }
+.issue-ctx  { font-size: 12px; color: var(--text-dim); font-family: monospace; }
+.issue-line { font-size: 11px; color: var(--text-muted); margin-top: 3px; letter-spacing: 1px; }
+
+.empty {
+  padding: 48px;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 14px;
+  letter-spacing: 2px;
+}
+
+/* ── UPLOAD ── */
+.upload-box {
+  border: 1px dashed var(--border-bright);
+  border-radius: 6px;
+  padding: 40px 20px;
+  text-align: center;
+  cursor: pointer;
+  color: var(--text-dim);
+  font-size: 14px;
+  background: var(--surface);
+  margin-bottom: 20px;
+  transition: all 0.2s;
+  box-shadow: inset 0 0 40px rgba(201,168,76,0.03);
+}
+
+.upload-box:hover, .upload-box.over {
+  border-color: var(--gold);
+  background: var(--gold-glow);
+  color: var(--gold-light);
+  box-shadow: inset 0 0 40px rgba(201,168,76,0.07), 0 0 20px rgba(201,168,76,0.1);
+}
+
+.upload-box .icon { font-size: 44px; margin-bottom: 12px; filter: grayscale(0.3); }
+.upload-box strong { display: block; font-size: 15px; font-weight: 600; color: var(--text); margin-bottom: 6px; letter-spacing: 1px; }
+
+#fileInput { display: none; }
+
+.status-box {
+  padding: 12px 18px;
+  border-radius: 5px;
+  font-size: 13px;
+  margin-bottom: 16px;
+  display: none;
+  letter-spacing: 0.5px;
+}
+
+.status-ok  { background: var(--green-bg); color: var(--green); border: 1px solid rgba(90,184,122,0.3); }
+.status-err { background: var(--red-bg);   color: var(--red);   border: 1px solid rgba(224,85,85,0.3); }
+
+/* ── RULES GRID ── */
+.rules-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 14px;
+  padding: 20px;
+}
+
+.rule-card {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  padding: 14px 16px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.rule-card:hover {
+  border-color: var(--gold-dim);
+  box-shadow: 0 0 12px rgba(201,168,76,0.08);
+}
+
+.rule-head {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--gold);
+  letter-spacing: 1px;
+  margin-bottom: 6px;
+}
+
+.rule-desc { font-size: 12px; color: var(--text-dim); line-height: 1.7; margin-bottom: 10px; }
+.ex-wrong  { color: #e07070; text-decoration: line-through; font-size: 13px; margin-bottom: 2px; }
+.ex-right  { color: var(--green); font-size: 13px; }
+
+/* ── TABS CONTENT ── */
+.tab-content { display: none; }
+.tab-content.active { display: block; }
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg2); }
+::-webkit-scrollbar-thumb { background: var(--gold-dim); border-radius: 3px; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-ornament">Traditional Chinese Proofreading</div>
+  <div class="header-title">金牘校稿</div>
+  <div class="header-sub">繁體中文書籍標點符號校對工具</div>
+  <div class="gold-rule"></div>
+</header>
+
+<div class="tabs">
+  <div class="tab active" onclick="switchTab('check')">文字校稿</div>
+  <div class="tab" onclick="switchTab('docx')">Word 檔案</div>
+  <div class="tab" onclick="switchTab('rules')">規則說明</div>
+</div>
+
+<!-- 文字校稿 -->
+<div class="tab-content active" id="tab-check">
+<div class="container">
+
+  <div class="card">
+    <div class="card-header">
+      <span class="card-title">輸入文稿</span>
+      <span class="card-sub" id="charCount">0 字</span>
+    </div>
+    <textarea id="inputText" placeholder="請貼上需要校稿的繁體中文文稿…" oninput="updateCount()"></textarea>
+  </div>
+
+  <div class="btn-row">
+    <button class="btn btn-gold"    onclick="checkText()">開始校稿</button>
+    <button class="btn btn-outline" onclick="clearAll()">清除</button>
+    <button class="btn btn-outline" onclick="loadSample()">載入範例</button>
+  </div>
+
+  <div class="card" id="fixCard" style="display:none">
+    <div class="card-header">
+      <span class="card-title">✦ 自動修正</span>
+      <span class="card-sub" id="fixCount"></span>
+    </div>
+    <div style="padding:16px 18px;border-bottom:1px solid var(--border);">
+      <div class="btn-row" style="margin-bottom:0">
+        <button class="btn btn-gold" onclick="autoFix()">一鍵自動修正</button>
+        <button class="btn btn-green-outline" onclick="copyFixed()" id="copyBtn" style="display:none">複製修正後文稿</button>
+      </div>
+    </div>
+    <div class="output-area" id="fixedArea" style="display:none;background:rgba(90,184,122,0.04);"></div>
+    <div id="fixLog" style="display:none;padding:14px 18px;border-top:1px solid var(--border);font-size:13px;color:var(--text-dim);line-height:2;"></div>
+  </div>
+
+  <div class="card" id="outputCard" style="display:none">
+    <div class="card-header">
+      <span class="card-title">標記預覽</span>
+      <span class="card-sub" id="errorCount"></span>
+    </div>
+    <div class="output-area" id="outputArea"></div>
+  </div>
+
+  <div class="card" id="reportCard" style="display:none">
+    <div class="card-header">
+      <span class="card-title">校稿報告</span>
+      <span class="card-sub" id="totalLabel"></span>
+    </div>
+    <div class="stats">
+      <div class="stat"><span class="stat-n red"   id="sErr">0</span><span class="stat-l">錯誤</span></div>
+      <div class="stat"><span class="stat-n amber" id="sWarn">0</span><span class="stat-l">警告</span></div>
+      <div class="stat"><span class="stat-n gold"  id="sRules">0</span><span class="stat-l">規則</span></div>
+      <div class="stat"><span class="stat-n green" id="sChars">0</span><span class="stat-l">字數</span></div>
+    </div>
+    <div id="issuesList"></div>
+  </div>
+
+</div>
+</div>
+
+<!-- Word 檔案 -->
+<div class="tab-content" id="tab-docx">
+<div class="container">
+
+  <div class="upload-box" id="uploadBox"
+    onclick="document.getElementById('fileInput').click()"
+    ondragover="dragOver(event)" ondragleave="dragLeave()" ondrop="dropFile(event)">
+    <div class="icon">📜</div>
+    <strong>點擊上傳 Word 檔案</strong>
+    支援 .docx 格式，拖曳亦可
+  </div>
+  <input type="file" id="fileInput" accept=".docx" onchange="handleUpload(event)">
+
+  <div class="status-box" id="docxStatus"></div>
+
+  <div class="btn-row" id="docxBtns" style="display:none">
+    <button class="btn btn-gold"         onclick="checkDocx()">校稿 Word 檔案</button>
+    <button class="btn btn-green-outline" onclick="downloadReport()" id="dlBtn" disabled>下載報告</button>
+  </div>
+
+  <div class="card" id="docxReportCard" style="display:none">
+    <div class="card-header">
+      <span class="card-title">Word 校稿報告</span>
+      <span class="card-sub" id="docxTotalLabel"></span>
+    </div>
+    <div class="stats">
+      <div class="stat"><span class="stat-n red"   id="dErr">0</span><span class="stat-l">錯誤</span></div>
+      <div class="stat"><span class="stat-n amber" id="dWarn">0</span><span class="stat-l">警告</span></div>
+      <div class="stat"><span class="stat-n green" id="dChars">0</span><span class="stat-l">字數</span></div>
+    </div>
+    <div id="docxIssuesList"></div>
+  </div>
+
+</div>
+</div>
+
+<!-- 規則說明 -->
+<div class="tab-content" id="tab-rules">
+<div class="container">
+  <div class="card">
+    <div class="rules-grid" id="rulesGrid"></div>
+  </div>
+</div>
+</div>
+
+<script>
+const RULES = [
+  { id:'half_period',   type:'error',   name:'句號使用半形',       desc:'應使用全形「。」而非半形「.」',             pattern:/(?<=[^\dA-Za-z\s])\./g,                        ex:{w:'今天天氣好.',    r:'今天天氣好。'} },
+  { id:'half_comma',    type:'error',   name:'逗號使用半形',       desc:'應使用全形「，」而非半形「,」',              pattern:/,(?=[^\s\d])/g,                                 ex:{w:'吃了飯,出門',   r:'吃了飯，出門'} },
+  { id:'half_question', type:'error',   name:'問號使用半形',       desc:'應使用全形「？」而非半形「?」',              pattern:/\?(?=\S)/g,                                     ex:{w:'你好嗎?',      r:'你好嗎？'} },
+  { id:'half_exclaim',  type:'error',   name:'驚嘆號使用半形',     desc:'應使用全形「！」而非半形「!」',              pattern:/!(?=\S)/g,                                      ex:{w:'太好了!',      r:'太好了！'} },
+  { id:'half_colon',    type:'error',   name:'冒號使用半形',       desc:'應使用全形「：」而非半形「:」',              pattern:/(?<=[\u4e00-\u9fff]):(?=[\u4e00-\u9fff\s])/g,   ex:{w:'他說:好',      r:'他說：好'} },
+  { id:'half_semi',     type:'error',   name:'分號使用半形',       desc:'應使用全形「；」而非半形「;」',              pattern:/(?<=[\u4e00-\u9fff]);(?=[\u4e00-\u9fff])/g,      ex:{w:'先吃;再睡',    r:'先吃；再睡'} },
+  { id:'wrong_quote',   type:'error',   name:'引號使用西式雙引號', desc:'繁體中文應使用「」而非西式 " "',             pattern:/"[\u4e00-\u9fff]|[\u4e00-\u9fff]"/g,            ex:{w:'"你好"',       r:'「你好」'} },
+  { id:'period_in_q',   type:'error',   name:'句號在引號內',       desc:'中文排版句號應在引號「」之外',               pattern:/。」/g,                                         ex:{w:'說「好。」',   r:'說「好」。'} },
+  { id:'dup_punc',      type:'error',   name:'標點重複',           desc:'相同標點不應連續出現',                       pattern:/[，。！？；：]{2,}/g,                            ex:{w:'真的嗎？？',   r:'真的嗎？'} },
+  { id:'dbl_comma',     type:'error',   name:'連續逗號',           desc:'出現兩個以上連續逗號',                       pattern:/，，+/g,                                        ex:{w:'她，，走了',   r:'她，走了'} },
+  { id:'sp_before',     type:'warning', name:'標點前有空格',       desc:'中文標點前不應有空格',                       pattern:/ [，。！？；：、]/g,                             ex:{w:'你好 ，',      r:'你好，'} },
+  { id:'ellipsis',      type:'warning', name:'省略號不規範',       desc:'應使用「⋯⋯」而非「...」',                   pattern:/\.{3}|…{1}/g,                                  ex:{w:'他想著...',    r:'他想著⋯⋯'} },
+  { id:'dash_wrong',    type:'warning', name:'破折號不規範',       desc:'中文破折號應使用「——」',                    pattern:/(?<=[\u4e00-\u9fff])[-–](?=[\u4e00-\u9fff])/g, ex:{w:'他-離開了',    r:'他——離開了'} },
+  { id:'full_digit',    type:'warning', name:'全形數字',           desc:'數字建議使用半形阿拉伯數字',                 pattern:/[０-９]{2,}/g,                                  ex:{w:'２０２４年',   r:'2024年'} },
+  { id:'tondian',       type:'warning', name:'頓號建議',           desc:'連列詞語建議使用頓號「、」而非逗號',          pattern:/[\u4e00-\u9fff]，[\u4e00-\u9fff]，[\u4e00-\u9fff]，[\u4e00-\u9fff]/g, ex:{w:'蘋果，香蕉，西瓜，橘子',r:'蘋果、香蕉、西瓜、橘子'} },
+  { id:'punc_newline',  type:'warning', name:'標點在行首',         desc:'標點符號不應出現在行首',                     pattern:/\n[，。！？；：、]/g,                            ex:{w:'\n，他說',     r:'（移至上行末）'} },
+];
+
+// ── AUTO-FIX RULES (id → replacement function) ──
+const FIX_MAP = {
+  half_period:   m => '。',
+  half_comma:    m => '，' + m.slice(1),
+  half_question: m => '？' + m.slice(1),
+  half_exclaim:  m => '！' + m.slice(1),
+  half_colon:    m => m[0] + '：' + m.slice(2),
+  half_semi:     m => m[0] + '；' + m.slice(2),
+  period_in_q:   m => '」。',
+  dup_punc:      m => m[0],
+  dbl_comma:     m => '，',
+  sp_before:     m => m.trim(),
+  ellipsis:      m => '⋯⋯',
+  full_digit:    m => m.replace(/[０-９]/g, c => String.fromCharCode(c.charCodeAt(0) - 0xFEE0)),
+  punc_newline:  m => '\n' + m.slice(1),
+};
+
+// Rules that cannot be auto-fixed (need human judgment)
+const NO_FIX = new Set(['wrong_quote','dash_wrong','tondian']);
+
+function autoFix() {
+  if (!lastText) return;
+  let text = lastText;
+  const log = [];
+
+  // Apply fixes in reverse order to preserve indices (or just use replaceAll approach)
+  // Simpler: apply each fixable rule's regex with replacement
+  RULES.forEach(rule => {
+    if (NO_FIX.has(rule.id)) return;
+    const fix = FIX_MAP[rule.id];
+    if (!fix) return;
+    const re = new RegExp(rule.pattern.source, rule.pattern.flags.includes('g') ? rule.pattern.flags : rule.pattern.flags + 'g');
+    let count = 0;
+    text = text.replace(re, m => { count++; return fix(m); });
+    if (count > 0) log.push(`• ${rule.name}：修正 ${count} 處`);
+  });
+
+  // Show fixed text
+  const fixedArea = document.getElementById('fixedArea');
+  fixedArea.textContent = text;
+  fixedArea.style.display = 'block';
+
+  // Show copy button
+  document.getElementById('copyBtn').style.display = 'inline-block';
+
+  // Show log
+  const fixLog = document.getElementById('fixLog');
+  const skipped = RULES.filter(r => NO_FIX.has(r.id)).map(r => r.name).join('、');
+  fixLog.innerHTML = log.length
+    ? log.join('<br>') + `<br><span style="color:var(--amber)">⚠ 以下需人工確認：${skipped}</span>`
+    : `<span style="color:var(--green)">✦ 無需修正</span>`;
+  fixLog.style.display = 'block';
+
+  // Update textarea with fixed text
+  document.getElementById('inputText').value = text;
+  updateCount();
+}
+
+function copyFixed() {
+  const text = document.getElementById('fixedArea').textContent;
+  navigator.clipboard.writeText(text).then(() => {
+    const btn = document.getElementById('copyBtn');
+    const orig = btn.textContent;
+    btn.textContent = '✦ 已複製！';
+    setTimeout(() => btn.textContent = orig, 2000);
+  });
+}
+
+function runChecks(text) {
+  const issues = [];
+  RULES.forEach(rule => {
+    const re = new RegExp(rule.pattern.source, rule.pattern.flags.includes('g')?rule.pattern.flags:rule.pattern.flags+'g');
+    let m;
+    while ((m=re.exec(text))!==null) {
+      const s=m.index, e=s+m[0].length;
+      issues.push({ rule, start:s, end:e, ctx:text.slice(Math.max(0,s-12),Math.min(text.length,e+12)), line:(text.slice(0,s).match(/\n/g)||[]).length+1 });
+    }
+  });
+  return issues.sort((a,b)=>a.start-b.start);
+}
+
+function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+
+function buildHTML(text,issues){
+  if(!issues.length)return esc(text);
+  let out='',pos=0,lastEnd=-1;
+  const merged=issues.filter(i=>{if(i.start>=lastEnd){lastEnd=i.end;return true;}return false;});
+  merged.forEach(i=>{
+    if(i.start>pos)out+=esc(text.slice(pos,i.start));
+    out+=`<mark class="${i.rule.type==='error'?'err':'warn'}">${esc(text.slice(i.start,i.end))}</mark>`;
+    pos=i.end;
+  });
+  if(pos<text.length)out+=esc(text.slice(pos));
+  return out;
+}
+
+let lastIssues=[],lastText='',docxText='',docxFile='',docxIssues=[];
+
+function updateCount(){document.getElementById('charCount').textContent=document.getElementById('inputText').value.length+' 字';}
+
+function checkText(){
+  const text=document.getElementById('inputText').value.trim();
+  if(!text)return;
+  lastText=text;lastIssues=runChecks(text);
+  const errs=lastIssues.filter(i=>i.rule.type==='error').length;
+  const warns=lastIssues.filter(i=>i.rule.type==='warning').length;
+  const total=errs+warns;
+
+  document.getElementById('outputArea').innerHTML=buildHTML(text,lastIssues);
+  document.getElementById('errorCount').textContent=`發現 ${total} 個問題`;
+  document.getElementById('outputCard').style.display='block';
+  document.getElementById('sErr').textContent=errs;
+  document.getElementById('sWarn').textContent=warns;
+  document.getElementById('sRules').textContent=RULES.length;
+  document.getElementById('sChars').textContent=text.length;
+  document.getElementById('totalLabel').textContent=total===0?'✦ 全部通過':`共 ${total} 個問題`;
+  document.getElementById('issuesList').innerHTML=total===0
+    ?'<div class="empty">✦ 未發現標點問題，文稿完美</div>'
+    :lastIssues.map(i=>`
+      <div class="issue">
+        <div><span class="tag ${i.rule.type==='error'?'tag-err':'tag-warn'}">${i.rule.type==='error'?'錯誤':'警告'}</span><div class="issue-line">第 ${i.line} 行</div></div>
+        <div><div class="issue-name">${i.rule.name}</div><div class="issue-ctx">…${esc(i.ctx)}…</div></div>
+      </div>`).join('');
+  document.getElementById('reportCard').style.display='block';
+  // Show fix card if there are fixable issues
+  const fixable = lastIssues.filter(i => !NO_FIX.has(i.rule.id));
+  const fixCard = document.getElementById('fixCard');
+  if (total > 0) {
+    fixCard.style.display = 'block';
+    document.getElementById('fixCount').textContent = `可自動修正 ${fixable.length} 項，需人工確認 ${lastIssues.length - fixable.length} 項`;
+    document.getElementById('fixedArea').style.display = 'none';
+    document.getElementById('copyBtn').style.display = 'none';
+    document.getElementById('fixLog').style.display = 'none';
+  } else {
+    fixCard.style.display = 'none';
+  }
+}
+
+function clearAll(){
+  document.getElementById('inputText').value='';
+  document.getElementById('outputCard').style.display='none';
+  document.getElementById('reportCard').style.display='none';
+  document.getElementById('fixCard').style.display='none';
+  document.getElementById('charCount').textContent='0 字';
+}
+
+function loadSample(){
+  document.getElementById('inputText').value=`她輕聲說，「你好嗎？」他點了點頭，「還好.」
+這本書《紅樓夢》是中國四大名著之一，内容豐富,,讀者可以從中學到很多。
+明天他說:今天先休息吧!
+他望著遠方...沉默許久。蘋果，香蕉，西瓜，橘子都是他喜歡的水果。
+「你確定嗎？？」她問道。那是２０２４年的事。`;
+  updateCount();
+}
+
+function dragOver(e){e.preventDefault();document.getElementById('uploadBox').classList.add('over');}
+function dragLeave(){document.getElementById('uploadBox').classList.remove('over');}
+function dropFile(e){e.preventDefault();dragLeave();const f=e.dataTransfer.files[0];if(f&&f.name.endsWith('.docx'))processDocx(f);else alert('請上傳 .docx 格式');}
+function handleUpload(e){if(e.target.files[0])processDocx(e.target.files[0]);}
+
+function setStatus(msg,ok){const el=document.getElementById('docxStatus');el.style.display='block';el.className='status-box '+(ok?'status-ok':'status-err');el.textContent=msg;}
+
+async function processDocx(file){
+  docxFile=file.name;setStatus('⌛ 讀取中…',true);
+  const s=document.createElement('script');
+  s.src='https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js';
+  document.head.appendChild(s);
+  s.onload=async()=>{
+    try{const buf=await file.arrayBuffer();const res=await mammoth.extractRawText({arrayBuffer:buf});docxText=res.value;setStatus(`✦ 已載入「${file.name}」，共 ${docxText.length} 字`,true);document.getElementById('docxBtns').style.display='flex';document.getElementById('dlBtn').disabled=false;}
+    catch(e){setStatus('✗ 讀取失敗：'+e.message,false);}
+  };
+  s.onerror=()=>setStatus('✗ 無法載入解析器，請確認網路連線',false);
+}
+
+function checkDocx(){
+  if(!docxText)return;
+  docxIssues=runChecks(docxText);
+  const errs=docxIssues.filter(i=>i.rule.type==='error').length;
+  const warns=docxIssues.filter(i=>i.rule.type==='warning').length;
+  const total=errs+warns;
+  document.getElementById('dErr').textContent=errs;
+  document.getElementById('dWarn').textContent=warns;
+  document.getElementById('dChars').textContent=docxText.length;
+  document.getElementById('docxTotalLabel').textContent=total===0?'✦ 全部通過':`共 ${total} 個問題`;
+  document.getElementById('docxIssuesList').innerHTML=total===0
+    ?'<div class="empty">✦ 未發現標點問題！</div>'
+    :docxIssues.map(i=>`
+      <div class="issue">
+        <div><span class="tag ${i.rule.type==='error'?'tag-err':'tag-warn'}">${i.rule.type==='error'?'錯誤':'警告'}</span><div class="issue-line">第 ${i.line} 行</div></div>
+        <div><div class="issue-name">${i.rule.name}</div><div class="issue-ctx">…${esc(i.ctx)}…</div></div>
+      </div>`).join('');
+  document.getElementById('docxReportCard').style.display='block';
+}
+
+function downloadReport(){
+  const errs=docxIssues.filter(i=>i.rule.type==='error').length;
+  const warns=docxIssues.filter(i=>i.rule.type==='warning').length;
+  let r=`繁體中文標點校稿報告\n${'═'.repeat(40)}\n檔案：${docxFile}\n日期：${new Date().toLocaleString('zh-TW')}\n字數：${docxText.length}\n錯誤：${errs}　警告：${warns}\n${'═'.repeat(40)}\n\n`;
+  docxIssues.forEach((i,n)=>{r+=`${n+1}. [${i.rule.type==='error'?'錯誤':'警告'}] ${i.rule.name}\n   第 ${i.line} 行　位置 ${i.start}\n   內容：…${i.ctx}…\n\n`;});
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob(['\uFEFF'+r],{type:'text/plain;charset=utf-8'}));
+  a.download=`校稿報告_${docxFile.replace('.docx','')}.txt`;a.click();
+}
+
+function switchTab(name){
+  document.querySelectorAll('.tab').forEach((t,i)=>t.classList.toggle('active',['check','docx','rules'][i]===name));
+  document.querySelectorAll('.tab-content').forEach(tc=>tc.classList.remove('active'));
+  document.getElementById('tab-'+name).classList.add('active');
+  if(name==='rules')buildRules();
+}
+
+function buildRules(){
+  document.getElementById('rulesGrid').innerHTML=RULES.map(r=>`
+    <div class="rule-card">
+      <div class="rule-head">${r.type==='error'?'◈':'◇'} ${r.name}</div>
+      <div class="rule-desc">${r.desc}</div>
+      <div class="ex-wrong">${esc(r.ex.w)}</div>
+      <div class="ex-right">→ ${esc(r.ex.r)}</div>
+    </div>`).join('');
+}
+</script>
+</body>
+</html>
